@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Emi, de Papá</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Pacifico&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #0a1628;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.3); }
+  }
+
+  .slides-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .slide {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 24px 120px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: fadeSlide 0.6s ease forwards;
+  }
+
+  .slide.active {
+    display: flex;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Integración orgánica sin bordes duros */
+  .illustration {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    max-height: 250px;
+    margin-bottom: 20px;
+    object-fit: contain;
+    mix-blend-mode: screen; 
+    opacity: 0.9;
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+  }
+
+  .slide-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+  }
+
+  .slide-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    color: #fff;
+    text-shadow: 0 2px 15px rgba(0,0,0,0.5);
+  }
+
+  .slide-text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.9);
+    max-width: 340px;
+  }
+
+  .slide-text em {
+    font-style: normal;
+    font-weight: 700;
+    color: #ffeb3b;
+  }
+
+  .highlight-box {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #fff;
+  }
+
+  /* Fondos basados en la estructura original */
+  .slide-0 { background: linear-gradient(160deg, #0a1628 0%, #1a2d50 100%); }
+  .slide-1 { background: linear-gradient(160deg, #122033 0%, #1c355e 100%); }
+  .slide-2 { background: linear-gradient(160deg, #1a0a28 0%, #3d1a5e 100%); }
+  .slide-3 { background: linear-gradient(160deg, #0a2218 0%, #0e4a30 100%); }
+  .slide-4 { background: linear-gradient(160deg, #28180a 0%, #5e3d1a 100%); }
+  .slide-5 { background: linear-gradient(160deg, #1a0a0a 0%, #5e1a1a 100%); }
+
+  .nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px 32px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s;
+  }
+
+  .nav-btn:disabled { opacity: 0.2; cursor: default; }
+
+  .nav-btn.primary {
+    background: #fff;
+    color: #0a1628;
+    border-color: transparent;
+  }
+
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+  .dot.active { background: #fff; width: 16px; border-radius: 3px; }
+
+  .signature { margin-top: 24px; font-size: 14px; color: rgba(255,255,255,0.6); }
+  .signature strong { color: #fff; font-size: 16px; }
+
+  .start-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<audio id="bg-music" src="A Ha - Take on me (MTV Unplugged).mp3" loop></audio>
+<div class="stars" id="stars"></div>
+
+<div class="slides-wrapper">
+
+  <div class="slide slide-0 active" id="slide-0">
+    <p class="slide-tag">Una carta especial</p>
+    <h1 class="slide-title" style="font-size: 36px;">Para mi Emi</h1>
+    <p class="slide-text">Una carta de tu papá, que te quiere más que a todas las estrellas del universo juntas.</p>
+    <div class="start-badge">🚀 Toca "Siguiente" para empezar</div>
+  </div>
+
+  <div class="slide slide-1" id="slide-1">
+    <img src="Cargando al lavabo.png" class="illustration">
+    <p class="slide-tag">Cada mañana era nuestra</p>
+    <p class="slide-text">Yo abría los brazos, Emi, y tú te colgabas de mí. Te llevaba al baño, te lavaba la carita inclinada sobre el lavabo, y los dos sonreíamos.</p>
+    <div class="highlight-box">Esos momentos son nuestros para siempre. Nadie los borra.</div>
+  </div>
+
+  <div class="slide slide-2" id="slide-2">
+    <img src="Caballito.png" class="illustration">
+    <p class="slide-tag">Tú eras mi héroe</p>
+    <h2 class="slide-title">Y yo era tu superhéroe</h2>
+    <p class="slide-text">¿Te acuerdas del caballito en la cama? Tú te agarrabas bien fuerte a mis espaldas, tu pecho pegado al mío, y yo me levantaba para que no te cayeras.</p>
+    <div class="highlight-box">Para ti, papá era tu superhéroe. Yo nunca lo olvidaré.</div>
+  </div>
+
+  <div class="slide slide-3" id="slide-3">
+    <img src="Piscina.png" class="illustration">
+    <p class="slide-tag">El agua, tú y yo</p>
+    <h2 class="slide-title">¡Lánzate, que papá te agarra!</h2>
+    <p class="slide-text">Siempre estaba ahí, Emi. Con los brazos abiertos esperándote en la piscina. Tú saltabas sin miedo porque sabías que papá nunca te dejaría caer.</p>
+    <div class="highlight-box">Eso no ha cambiado. Aquí siguen mis brazos.</div>
+  </div>
+
+  <div class="slide slide-4" id="slide-4">
+    <img src="Caminando de la mano.png" class="illustration">
+    <p class="slide-tag">De la mano, siempre</p>
+    <h2 class="slide-title">Caminamos juntos</h2>
+    <p class="slide-text">Cuando eras pequeñito, de 4 o 5 años, metías tu mano en la mía y caminábamos juntos. Hoy quizás no quieres darme esa mano. Está bien. La mía seguirá ahí cuando la necesites.</p>
+  </div>
+
+  <div class="slide slide-5" id="slide-5">
+    <img src="Avioneta.png" class="illustration">
+    <p class="slide-tag">Nuestras aventuras</p>
+    <h2 class="slide-title">Volamos juntos, Emi</h2>
+    <p class="slide-text">¿Recuerdas la avioneta? Los dos con auriculares, mirando las nubes desde arriba del mundo. Quedan muchas aventuras por delante. Te amo más que a nada.</p>
+    <div class="signature">
+      Con todo mi amor,<br>
+      <strong>Tu Papá 🚀⭐</strong>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button class="nav-btn" id="btn-prev" onclick="changeSlide(-1)" disabled>← Atrás</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn primary" id="btn-next" onclick="changeSlide(1)">Siguiente →</button>
+</div>
+
+<script>
+  const totalSlides = 6;
+  let current = 0;
+  const audio = document.getElementById('bg-music');
+  let audioStarted = false;
+
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2 + 0.5;
+    s.style.cssText = `width:${size}px; height:${size}px; top:${Math.random()*100}%; left:${Math.random()*100}%; animation-delay:${Math.random()*4}s;`;
+    starsEl.appendChild(s);
+  }
+
+  const dotsEl = document.getElementById('dots');
+  for (let i = 0; i < totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    dotsEl.appendChild(d);
+  }
+
+  function startAudio() {
+    if (!audioStarted) {
+      audio.play().catch(e => console.log(e));
+      audioStarted = true;
+    }
+  }
+
+  function goTo(n) {
+    startAudio();
+    const slides = document.querySelectorAll('.slide');
+    slides[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i === current));
+    document.getElementById('btn-prev').disabled = current === 0;
+    
+    const btnNext = document.getElementById('btn-next');
+    if (current === totalSlides - 1) {
+      btnNext.textContent = '❤️';
+      btnNext.disabled = true;
+    } else {
+      btnNext.textContent = 'Siguiente →';
+    }
+  }
+
+  function changeSlide(dir) {
+    const next = current + dir;
+    if (next >= 0 && next < totalSlides) goTo(next);
+  }
+</script>
+</body>
+</html>
